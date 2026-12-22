@@ -1,1 +1,7 @@
-
+flask
+numpy
+scipy
+pandas
+nltk
+tqdm
+google-cloud-storage
