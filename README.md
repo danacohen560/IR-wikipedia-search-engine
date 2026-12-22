@@ -1,47 +1,43 @@
 # IR-wikipedia-search-engine
 
-Search engine over the full English Wikipedia, for the course Information Retrieval 372-1-4406.
+A search engine for the English Wikipedia. Final project in Information Retrieval (372-1-4406).
 
-## Structure
+## Files
 
 | File | What it does |
 |---|---|
-| `src/utils/tokenizer.py` | Staff tokenizer and stopwords, used for both pages and queries; optional Porter stemming |
-| `src/indexing/build_index.py` | Builds the body, title and anchor indexes and PageRank from the parquet files |
-| `src/indexing/build_pageviews.py` | Adds August 2021 page views |
-| `src/indexing/inverted_index_gcp.py` | Staff index code, kept for reference; the engine does not use it |
-| `src/retrieval/index_store.py` | Reads the index from disk (memory mapped); page ids, titles, PageRank, views |
-| `src/retrieval/engine.py` | The ranking methods and the versions of `search` |
-| `src/search_frontend.py` | Flask server, the staff skeleton calling the engine |
-| `src/evaluate.py` | Quality and time per version, plots, weight tuning with cross-validation |
-| `tests/` | Compares the engine with direct calculations on a small random corpus |
-| `scripts/deploy_gcp.sh` | Commands for building the index and running the server on GCP |
+| `notebooks/build_index_gcp.ipynb` | Builds the title and anchor indexes and the page information with Spark |
+| `src/search_frontend.py` | The Flask server |
+| `src/retrieval/engine.py` | Loads the indexes and ranks the pages |
+| `src/utils/tokenizer.py` | Splits text into words and removes stopwords |
+| `src/utils/metrics.py` | Quality metrics from the staff notebook |
+| `src/evaluate.py` | Measures quality and time of every version, and saves graphs |
+| `src/tune_weights.py` | Looks for the best weights for the search |
+| `src/inverted_index_gcp.py` | Staff code for reading and writing an index |
+| `tests/test_engine.py` | Tests on four small pages with known results |
+| `scripts/deploy_gcp.sh` | Commands for running the server on GCP |
 
-## How a query is answered
+The body index and PageRank were built in Assignment 3.
 
-1. The query is tokenized exactly like the pages were.
-2. For every query word, its posting list (page number, term frequency) is read from disk.
-3. Scores are added up in one array with a cell per page, so only pages containing a query word are touched.
-4. The 100 best pages are picked with a partial sort.
+## Ranking methods
 
-Results are not cached and no external service is called.
-
-| Endpoint | Ranking |
+| Address | Ranking |
 |---|---|
-| `/search` | BM25 on the body, combined with title, anchor and popularity (weights in `src/retrieval/engine.py`) |
-| `/search_body` | Cosine similarity of tf-idf vectors on the body, top 100 |
-| `/search_title`, `/search_anchor` | Number of distinct query words; ties ordered by PageRank |
-| `/get_pagerank`, `/get_pageview` | Values for a posted list of page ids; 0 for an unknown id |
+| `/search` | BM25 on the body, with weights for the title, anchor text and PageRank |
+| `/search_body` | Cosine similarity with tf-idf on the body |
+| `/search_title` | Number of different query words in the title |
+| `/search_anchor` | Number of different query words in the anchor text |
+| `/get_pagerank` | PageRank of each page id |
+| `/get_pageview` | Page views of each page id in August 2021 |
 
-## Running
+## How to run
 
 ```
 pip install -r requirements.txt
 python -m pytest -q
-python -m src.indexing.build_index --input parquet/ --output index/ --stem
-python -m src.indexing.build_pageviews pageviews-202108-user.bz2 index/
-python -m src.evaluate --index index/ --queries queries_train.json --tune
-INDEX_DIR=index python -m src.search_frontend
+python src/search_frontend.py
+python src/evaluate.py
+python src/tune_weights.py
 ```
 
-`queries_train.json` comes from the course site and is not included here.
+All the commands except the tests need the index files in a folder called `index`.

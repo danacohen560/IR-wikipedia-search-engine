@@ -6,3 +6,4 @@ venv/
 /parquet/
 queries_train.json
 *.bz2
+results/all_queries.csv

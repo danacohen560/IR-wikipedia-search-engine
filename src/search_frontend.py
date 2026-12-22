@@ -2,7 +2,7 @@ import os
 
 from flask import Flask, request, jsonify
 
-from src.retrieval.engine import SearchEngine
+from retrieval.engine import SearchEngine
 
 class MyFlaskApp(Flask):
     def run(self, host=None, port=None, debug=None, **options):
