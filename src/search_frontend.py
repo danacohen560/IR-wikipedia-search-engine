@@ -36,9 +36,8 @@ def search():
     query = request.args.get('query', '')
     if len(query) == 0:
       return jsonify(res)
-    # BEGIN SOLUTION
+    
     res = engine.search(query)
-    # END SOLUTION
     return jsonify(res)
 
 @app.route("/search_body")
@@ -61,9 +60,8 @@ def search_body():
     query = request.args.get('query', '')
     if len(query) == 0:
       return jsonify(res)
-    # BEGIN SOLUTION
+    
     res = engine.search_body(query)
-    # END SOLUTION
     return jsonify(res)
 
 @app.route("/search_title")
@@ -91,9 +89,8 @@ def search_title():
     query = request.args.get('query', '')
     if len(query) == 0:
       return jsonify(res)
-    # BEGIN SOLUTION
+    
     res = engine.search_title(query)
-    # END SOLUTION
     return jsonify(res)
 
 @app.route("/search_anchor")
@@ -121,9 +118,8 @@ def search_anchor():
     query = request.args.get('query', '')
     if len(query) == 0:
       return jsonify(res)
-    # BEGIN SOLUTION
+
     res = engine.search_anchor(query)
-    # END SOLUTION
     return jsonify(res)
 
 @app.route("/get_pagerank", methods=['POST'])
@@ -146,9 +142,8 @@ def get_pagerank():
     wiki_ids = request.get_json()
     if len(wiki_ids) == 0:
       return jsonify(res)
-    # BEGIN SOLUTION
+
     res = engine.get_pagerank(wiki_ids)
-    # END SOLUTION
     return jsonify(res)
 
 @app.route("/get_pageview", methods=['POST'])
@@ -173,9 +168,8 @@ def get_pageview():
     wiki_ids = request.get_json()
     if len(wiki_ids) == 0:
       return jsonify(res)
-    # BEGIN SOLUTION
+
     res = engine.get_pageview(wiki_ids)
-    # END SOLUTION
     return jsonify(res)
 
 def run(**options):
