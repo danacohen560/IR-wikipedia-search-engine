@@ -17,8 +17,7 @@ VERSIONS = {
     "2. + title": {"body": 1, "title": 0.5},
     "3. + anchor": {"body": 1, "title": 0.5, "anchor": 0.5},
     "4. + PageRank": {"body": 1, "title": 0.5, "anchor": 0.5, "pagerank": 0.2},
-    "5. + page views": {"body": 1, "title": 0.5, "anchor": 0.5, "pagerank": 0.2,
-                        "pageviews": 0.2},
+    "5. + page views": {"body": 1, "title": 0.5, "anchor": 0.5, "pagerank": 0.2,"pageviews": 0.2},
 }
 BEST_WEIGHTS = VERSIONS["4. + PageRank"]
 

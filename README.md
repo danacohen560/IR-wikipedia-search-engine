@@ -6,7 +6,7 @@ A search engine for the English Wikipedia. Final project in Information Retrieva
 
 | File | What it does |
 |---|---|
-| `notebooks/build_index_gcp.ipynb` | Builds the title and anchor indexes and the page information with Spark |
+| `notebooks/build_index_gcp.ipynb` | Builds all the indexes, PageRank, page views and page information with Spark |
 | `src/search_frontend.py` | The Flask server |
 | `src/retrieval/engine.py` | Loads the indexes and ranks the pages |
 | `src/utils/tokenizer.py` | Splits text into words and removes stopwords |
@@ -17,7 +17,7 @@ A search engine for the English Wikipedia. Final project in Information Retrieva
 | `tests/test_engine.py` | Tests on four small pages with known results |
 | `scripts/deploy_gcp.sh` | Commands for running the server on GCP |
 
-The body index and PageRank were built in Assignment 3.
+To build the index files, set the name of your bucket in the notebook and run all of it on a Dataproc cluster.
 
 ## Ranking methods
 

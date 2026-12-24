@@ -41,7 +41,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # 5. Copy the index files from the bucket
-BUCKET="gs://ir-assignment3-adroit-nimbus-516209"
+BUCKET="gs://YOUR-PROJECT-BUCKET"
 mkdir index
 gsutil -m cp -r $BUCKET/postings_gcp $BUCKET/title_index $BUCKET/anchor_index \
   $BUCKET/doc_info $BUCKET/pr $BUCKET/pageviews.parquet index/
